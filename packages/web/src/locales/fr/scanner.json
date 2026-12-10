@@ -349,7 +349,10 @@
     "heading": "Statistiques",
     "summaryCards_one": "{{count}} carte",
     "summaryCards_other": "{{count}} cartes",
-    "summaryRate": "{{rate}}/h"
+    "summaryRate": "{{rate}}/h",
+    "summaryUnmatched_one": "{{count}} non reconnue",
+    "summaryUnmatched_other": "{{count}} non reconnues",
+    "unmatched": "Non reconnues"
   },
   "scannerControls": {
     "scanAgain": "Scanner à nouveau",
@@ -392,8 +395,10 @@
     "forceCpu": "Forcer le CPU (sans WebGPU)",
     "forceError": "Forcer une erreur",
     "ignoreIrSensors": "Ignorer les capteurs IR (sans tri)",
-    "simulateGiftReveal": "Simuler la révélation cadeau (carte de 50 $ ou plus)",
-    "giftRevealNeedsCard": "Scannez d’abord une carte, puis simulez la révélation cadeau dessus."
+    "simulateGiftReveal": "Simuler la révélation : {{holiday}} (carte de 50 $ ou plus)",
+    "simulateGiftRevealWithoutTheme": "Simuler la révélation de fête (carte de 50 $ ou plus)",
+    "giftRevealNeedsCard": "Scannez d’abord une carte, puis simulez la révélation cadeau dessus.",
+    "giftRevealNeedsSeasonalTheme": "Aucune révélation de fête n’est active. Choisissez une fête dans Décorations saisonnières, dans les paramètres du compte, pour prévisualiser sa révélation."
   },
   "scanGiftReveal": {
     "heading": "Belle prise !",

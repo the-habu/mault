@@ -24,6 +24,7 @@ import { accountDeletionPlanQueryOptions } from "@/features/account/api/account-
 import { SignInMethodsSection } from "@/features/account/components/sign-in-methods-section";
 import { DiscordAccountSection } from "@/features/account/components/discord-account-section";
 import { describeUserAgent } from "@/features/account/lib/user-agent";
+import { SeasonalDecorSection } from "@/features/seasonal/components/seasonal-decor-section";
 import { SettingsPage } from "@/features/settings/components/settings-page";
 import { SettingsSection } from "@/features/settings/components/settings-section";
 import { getSessionToken, refreshOrganizations, signOut, useSession } from "@/lib/auth/session";
@@ -33,6 +34,7 @@ import type { AuthSessionRow } from "@/lib/interfaces/auth";
 import type { StatusTone } from "@/lib/interfaces/theme";
 import { updateNameFormSchema, type UpdateNameFormValues } from "@magic-vault/shared";
 import { translateFormErrorMessage } from "@/lib/form-validation";
+import { DISCARD_RESET_OPTIONS } from "@/lib/constants/forms";
 
 export default function ProfileScreen() {
   const { t, i18n } = useTranslation();
@@ -127,7 +129,7 @@ export default function ProfileScreen() {
       onSave={() => void nameForm.handleSubmit(saveName)()}
       onDiscard={() => {
         setHasNameSaveFailed(false);
-        nameForm.reset(nameValues);
+        nameForm.reset(nameValues, DISCARD_RESET_OPTIONS);
       }}
     >
       {isLocal ? (
@@ -224,6 +226,8 @@ export default function ProfileScreen() {
       )}
 
       <DiscordAccountSection onMessage={setMessage} />
+
+      <SeasonalDecorSection />
 
       {accountDeletionPlan.data ? (
         <ListGroup>

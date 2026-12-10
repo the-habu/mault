@@ -141,7 +141,7 @@ pnpm + Turborepo, one root `.env`:
 
 ### Plans and billing
 
-- A plan feature or limit is a `shared` key (`PLAN_FEATURE_KEYS`/`PLAN_LIMIT_KEYS`) plus its check, applied on create/enable only. Exceptions: `membersPerOrg` is checked on every request (402 `member_seat_limit`, never 403); `organizations` is client-side.
+- A plan feature or limit is a `shared` key (`PLAN_FEATURE_KEYS`/`PLAN_LIMIT_KEYS`) plus its check, applied on create/enable only. Exceptions, both checked on every request in `requireOrg` and the stream (402, never 403): `membersPerOrg` (`member_seat_limit`) and `organizations` (`organization_membership_limit`, flag `organizationMembershipLimit`), which counts a user's memberships in orgs whose plan has a limit in join order (Business is unlimited). Memberships seen while their org had no limit or the flag was off are stored in `organization_membership_grants` and stay unlocked; billing routes use `requireOrgWhileMembershipLocked` so owners can still upgrade.
 - The landing pricing section (`features/landing`) lists every plan key: a new or widened plan feature or limit updates its `landing:pricing` copy (all locales, `plan-bullets.test.ts` checks) in the same change. One still behind a feature flag goes in shared `PLAN_KEY_RELEASE_FLAGS`, which keeps it off the page until that flag is on for everyone.
 - `businessTools` is "Buy and sell" in copy.
 - Admins preview tiers with `X-Plan-Preview`, so plan checks go through `plan-config`, never `org_billing.plan`.
@@ -199,6 +199,7 @@ pnpm + Turborepo, one root `.env`:
 - `collection_cards.card` is a slim scan-time copy referencing `cards` by `(game, lang, card_id)`, not a foreign key. Write through `toSavedCardSnapshots`; every read returning cards goes through `hydrateSavedScans`/`hydrateSavedCards`. It keeps its saved prices (`pricesAtScan`): never refresh prices inside it.
 - SQL over many collection rows reads generated `card_*` columns, never `cc.card ->> ...`; catalog fields come via `cardCatalogJoinSql`. Long lists page on the server.
 - Grids and storage lists filter through `CardFilters`/`cardFilterSql`; price filters use `scannedCardPriceSql`, so they throw without pricing.
+- The duplicates sort (`$duplicates`, flag `duplicatesSort`, collection grids only) orders by the copy count of the grouped-tile key within the filtered rows: ranked lists count it in an inner select (window functions can't nest), and lists ranking by `cardSortKeySql` alone (storage) ignore it.
 - Searches default to the collection's language (`cardSearchLanguageOrCollectionDefault`; `lang=all` searches every language).
 - `matchesEnglishCardNameSql`'s `IN (subquery)` must never share an `OR` with indexed matches (forces a sequential scan): add it as its own `UNION ALL` branch restricted to `lang = ANY` the game's non-English languages.
 - Moving cards between collections is same-game only and clears `bin_number`.

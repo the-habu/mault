@@ -59,13 +59,13 @@
     "subtitle": "Mault scanne chaque carte, la reconnaît à partir de l'image et la dépose dans le bon bac, puis garde la trace de son emplacement et de sa valeur."
   },
   "customPcbGroupBuy": {
-    "eyebrow": "Achat groupé",
+    "eyebrow": "Achat groupé : objectif atteint",
     "title": "Circuit imprimé dédié au trieur",
     "description": "Une seule carte qui remplace l'essentiel du câblage : moins de pièces à acheter et moins de connexions à rater. Précommandez-la et elle sera expédiée dès la fabrication des cartes.",
     "preOrderLabel": "Précommande",
-    "goalLabel": "Objectif",
-    "refundNote": "Les cartes ne seront fabriquées que si les précommandes atteignent {{goal}}. Si l'objectif n'est pas atteint, tout le monde est intégralement remboursé.",
-    "cta": "Rejoindre l'achat groupé",
+    "goalLabel": "Objectif atteint",
+    "goalReachedNote": "L'achat groupé a atteint son objectif de {{goal}} : les cartes seront donc fabriquées. Vous pouvez toujours en précommander une, elle sera expédiée avec les autres.",
+    "cta": "Précommander une carte",
     "replacesHeading": "Elle remplace",
     "replacedParts": [
       "La carte pilote de servos PCA9685",
@@ -204,9 +204,9 @@
         "unlimited": "Scans de cartes illimités"
       },
       "organizations": {
-        "limited_one": "{{count}} organisation à vous",
-        "limited_other": "Jusqu'à {{count}} organisations à vous",
-        "unlimited": "Autant d'organisations que nécessaire"
+        "limited_one": "{{count}} organisation Free ou Enthusiast par membre",
+        "limited_other": "Jusqu'à {{count}} organisations Free ou Enthusiast par membre",
+        "unlimited": "Rejoignez autant d'organisations Business que nécessaire"
       },
       "membersPerOrg": {
         "limited_one": "{{count}} membre par organisation",
@@ -241,6 +241,7 @@
     },
     "features": {
       "chaosSort": "Tri chaos, le moyen le plus rapide de ranger une grosse pile",
+      "orderSort": "Tri par RI : répartissez les cartes d'une facture TCGplayer Direct (RI) dans vos bacs, dans l'ordre du bordereau",
       "repacks": "Créer des repacks : chaque bac remplit son propre pack à partir des créneaux que vous définissez",
       "customSounds": "Sons personnalisés : importez vos propres clips à jouer quand des cartes correspondantes sont triées",
       "fleetHealth": "Santé du parc : consultez l'état de chaque trieuse, les cartes depuis le dernier entretien et l'historique des alertes, et définissez les intervalles d'entretien",
@@ -267,7 +268,7 @@
       },
       "limits": {
         "dailyScans": "Scans de cartes par jour",
-        "organizations": "Organisations possédées",
+        "organizations": "Organisations que vous pouvez rejoindre",
         "membersPerOrg": "Membres par organisation",
         "connectedSorters": "Trieuses connectées simultanément",
         "soundRules": "Règles sonores",
@@ -277,6 +278,7 @@
       },
       "features": {
         "chaosSort": "Tri chaos",
+        "orderSort": "Tri par RI",
         "repacks": "Créer des repacks",
         "customSounds": "Sons personnalisés",
         "fleetHealth": "Santé du parc",

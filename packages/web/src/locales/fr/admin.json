@@ -413,6 +413,10 @@
         "label": "Tri chaos",
         "description": "Remplir les bacs dans l'ordre, sans règles. Le désactiver empêche seulement d'autres préréglages de l'activer."
       },
+      "orderSort": {
+        "label": "Tri par RI",
+        "description": "Répartit les cartes d'une RI TCGplayer dans les bacs, dans l'ordre du bordereau. Le désactiver empêche seulement d'autres préréglages de l'activer."
+      },
       "storage": {
         "label": "Emplacements de rangement",
         "description": "Créer des emplacements et y enregistrer des bacs. Les emplacements existants restent visibles dans tous les cas."
@@ -468,8 +472,8 @@
         "description": "Règles de notification Discord tous jeux confondus. Vérifié uniquement à l'ajout d'une règle."
       },
       "organizations": {
-        "label": "Organisations possédées",
-        "description": "Organisations qu'un utilisateur peut posséder. L'application vérifie à la création d'une organisation, d'après l'offre de l'organisation ouverte."
+        "label": "Appartenances aux organisations",
+        "description": "Nombre d'organisations avec limite qu'un membre peut utiliser. Les appartenances comptent dans l'ordre d'arrivée, et une organisation sur cette offre est verrouillée pour toute personne qui a déjà autant d'appartenances plus anciennes à des organisations avec limite. Laisse illimité pour les offres qui ne comptent pas, comme Business. Les appartenances utilisées quand le flag organizationMembershipLimit était désactivé, ou quand l'organisation n'avait pas de limite, restent déverrouillées."
       },
       "membersPerOrg": {
         "label": "Membres par organisation",
@@ -997,7 +1001,7 @@
       },
       "gridPriceChange": {
         "name": "Variation de prix dans les grilles",
-        "description": "Les grilles de cartes affichent, à côté du prix actuel, l'évolution du prix de chaque exemplaire depuis son scan (vert en hausse, rouge en baisse, avec un signe + ou -). Le survol affiche le prix au scan, et le menu de tri propose Variation de prix depuis le scan (en pourcentage, cartes sans prix au scan en dernier). Grilles des collections et du stockage sur le web (ordinateur et mobile) et dans l'app mobile."
+        "description": "Les grilles de cartes affichent, à côté du prix actuel, l'évolution du prix de chaque exemplaire depuis son scan (vert en hausse, rouge en baisse, avec un signe + ou -). Le survol affiche le prix au scan, et le menu de tri propose Variation de prix depuis le scan en pourcentage et en montant (cartes sans prix au scan en dernier). Grilles des collections et du stockage sur le web (ordinateur et mobile) et dans l'app mobile."
       },
       "lookingForList": {
         "name": "Liste de recherche",
@@ -1013,7 +1017,7 @@
       },
       "cardPrintingsTable": {
         "name": "Tableau des autres impressions",
-        "description": "Ajoute à la page de détail d’une carte, sur ordinateur, un tableau de toutes ses impressions avec leur prix. Sélectionner une ligne change l’exemplaire pour cette impression, et survoler une miniature affiche une image plus grande."
+        "description": "Ajoute à la page de détail d’une carte, dans l’app web et l’app mobile, la liste de toutes ses impressions avec leur prix. Sélectionner une impression change l’exemplaire pour celle-ci, et sur ordinateur, survoler une miniature affiche une image plus grande."
       },
       "collectionCopyRules": {
         "name": "Règles d’exemplaires dans la collection",
@@ -1022,6 +1026,14 @@
       "orderSort": {
         "name": "Tri par RI TCGplayer",
         "description": "Un mode de tri qui importe le CSV du bordereau d'une RI TCGplayer Direct et répartit les sections choisies dans les bacs dans l'ordre de la RI, avec des passages de rechargement, un arrêt pour les cartes absentes de la RI et la liste de ce qui manque. Web ordinateur et mobile, l'application mobile et l'hôte Pi."
+      },
+      "organizationMembershipLimit": {
+        "name": "Limite d'appartenance aux organisations",
+        "description": "Chaque membre peut utiliser autant d'organisations hors de l'offre Business que la limite Appartenances aux organisations des offres le permet (une par défaut), plus un nombre illimité d'organisations Business. Les organisations au-delà de la limite restent verrouillées pour ce membre jusqu'à leur passage à Business, et les appartenances utilisées avant l'activation du flag continuent de fonctionner. Web ordinateur et mobile, l'application mobile et l'hôte Pi."
+      },
+      "duplicatesSort": {
+        "name": "Trier par doublons",
+        "description": "Le menu de tri des grilles de collection gagne Doublons, qui classe les cartes selon le nombre d'exemplaires partageant la même impression, la même finition, le même tampon, le même état et la même langue (le nombre affiché sur une tuile groupée), compté dans la recherche et les filtres en cours. Les cartes au même nombre sont classées par nom. Web sur ordinateur et mobile ainsi que l'application mobile ; les listes de rangement ne sont pas incluses."
       }
     }
   },

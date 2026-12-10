@@ -7,6 +7,8 @@ import type {
   OrderSortProgress,
   BinConfig,
   ScanGiftReveal,
+  ScanGiftRevealTheme,
+  PixelSprite,
   RecentSorter,
   CardCondition,
   DesktopDocumentScanArchiveRequest,
@@ -1034,6 +1036,17 @@ export interface UnmatchedCardsInGridSetting {
   setEnabled: (isEnabled: boolean) => void;
 }
 
+export interface UnmatchedCardsInGridSwitchProps {
+  size?: "sm" | "default";
+  className?: string;
+  labelClassName?: string;
+}
+
+export interface UnmatchedCardsFilterActionsProps {
+  count: number;
+  onViewAll: () => void;
+}
+
 export interface UnmatchedCardsPanelProps {
   cards: UnmatchedCard[];
   total: number;
@@ -1063,6 +1076,7 @@ export interface UnmatchedCardsBrowserProps {
   onRemove?: (scanId: string) => Promise<boolean>;
   onRemoveAll?: () => Promise<boolean>;
   onClose?: () => void;
+  onEmptied?: () => void;
   className?: string;
 }
 
@@ -1094,6 +1108,7 @@ export interface UnmatchedCardDetailProps {
   index: number;
   onIndexChange: (index: number) => void;
   onClose: () => void;
+  onDone: (remainingCount: number) => void;
   canIdentify: boolean;
   onRemove?: (scanId: string) => Promise<boolean>;
 }
@@ -2052,9 +2067,23 @@ export interface ScanGiftWrapProps {
   variant: ScanGiftWrapVariant;
 }
 
+export interface ThemedScanGiftWrapProps extends ScanGiftWrapProps {
+  revealTheme: ScanGiftRevealTheme;
+}
+
 export interface ScanGiftWrapPaperProps {
+  revealTheme: ScanGiftRevealTheme;
   variant: ScanGiftWrapVariant;
   phase: ScanGiftWrapPhase;
+}
+
+export interface ScanGiftWrapHalfProps extends ScanGiftWrapPaperProps {
+  side: "left" | "right";
+}
+
+export interface ScanGiftSparkleBurstProps {
+  sparkle: PixelSprite;
+  variant: ScanGiftWrapVariant;
 }
 
 export interface MonitorCardPages {
